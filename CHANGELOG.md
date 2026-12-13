@@ -1,5 +1,8 @@
 # Historial de versiones
 
+## Widget de Game Bar 2.1
+- Estilo discreto parecido al overlay de NVIDIA: letra delgada, sombra suave, relleno blanco; amarillo bajo 50 % y rojo bajo 20 %.
+
 ## Widget de Game Bar 2.0
 - Mismo diseño que el número de juego: iconito de batería que se llena (verde, amarillo, rojo), porcentaje con contorno y rayo al cargar.
 - Sin fondo y pequeño (110 × 32); se escala al cambiar el tamaño del widget.
