@@ -1,0 +1,16 @@
+<Page
+    x:Class="BateriaMouse.WidgetBateria"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Background="Transparent">
+
+    <Grid Background="#CC111111" CornerRadius="6">
+        <TextBlock x:Name="Texto"
+                   Text="Mouse --"
+                   FontSize="16"
+                   FontWeight="Bold"
+                   Foreground="#777777"
+                   HorizontalAlignment="Center"
+                   VerticalAlignment="Center"/>
+    </Grid>
+</Page>
