@@ -48,7 +48,7 @@ La comunicación usa solo funciones de Windows (`hid.dll` y `setupapi.dll`) medi
 
 - El programa no inyecta nada en el juego, no lee su memoria ni instala controladores: son ventanas normales de Windows.
 - El atajo de teclado usa `RegisterHotKey`, la función estándar de Windows para atajos globales; no lee el teclado.
-- **Limitación:** una ventana flotante no se ve en "pantalla completa" exclusiva. Para ese caso está el widget de Xbox Game Bar (`widget-gamebar/`), que recibe el porcentaje desde BateriaViper.
+- **Limitación:** una ventana flotante no se ve en "pantalla completa" exclusiva. Para ese caso está el widget de Xbox Game Bar (`widget-gamebar/`), que recibe el porcentaje desde BateriaViper. Probado en Valorant en pantalla completa: Win + G → Widgets → Bateria Mouse → anclar 📌.
 - No hay una confirmación oficial de Riot sobre esta aplicación en particular.
 
 ## Prueba de que el porcentaje es real

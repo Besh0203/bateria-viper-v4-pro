@@ -4,13 +4,32 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     Background="Transparent">
 
-    <Grid Background="#CC111111" CornerRadius="6">
-        <TextBlock x:Name="Texto"
-                   Text="Mouse --"
-                   FontSize="16"
-                   FontWeight="Bold"
-                   Foreground="#777777"
-                   HorizontalAlignment="Center"
-                   VerticalAlignment="Center"/>
-    </Grid>
+    <!-- Igual que el número de juego de BateriaViper: batería + porcentaje + rayo, sin fondo.
+         El Viewbox hace que todo crezca o se achique con el tamaño del widget. -->
+    <Viewbox Stretch="Uniform" Margin="2">
+        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+
+            <!-- Iconito de batería -->
+            <Grid Width="35" Height="18" VerticalAlignment="Center" Margin="0,0,6,0">
+                <Rectangle Width="31" HorizontalAlignment="Left" RadiusX="5" RadiusY="5" Fill="#80000000" Stroke="#E6000000" StrokeThickness="3"/>
+                <Rectangle x:Name="Relleno" Width="0" Height="10" Margin="4.5,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Center" RadiusX="1.5" RadiusY="1.5" Fill="#4CD964"/>
+                <Rectangle Width="29" Margin="1,1,0,1" HorizontalAlignment="Left" RadiusX="4" RadiusY="4" Fill="Transparent" Stroke="White" StrokeThickness="1.6"/>
+                <Rectangle Width="4" Height="8" HorizontalAlignment="Right" VerticalAlignment="Center" Fill="White" Stroke="#E6000000" StrokeThickness="0.8"/>
+            </Grid>
+
+            <!-- Porcentaje con contorno negro (4 copias desplazadas detrás) -->
+            <Grid VerticalAlignment="Center">
+                <TextBlock x:Name="O1" Text="--%" FontSize="20" FontWeight="Bold" Foreground="#E6000000"><TextBlock.RenderTransform><TranslateTransform X="-1.3" Y="0"/></TextBlock.RenderTransform></TextBlock>
+                <TextBlock x:Name="O2" Text="--%" FontSize="20" FontWeight="Bold" Foreground="#E6000000"><TextBlock.RenderTransform><TranslateTransform X="1.3" Y="0"/></TextBlock.RenderTransform></TextBlock>
+                <TextBlock x:Name="O3" Text="--%" FontSize="20" FontWeight="Bold" Foreground="#E6000000"><TextBlock.RenderTransform><TranslateTransform X="0" Y="-1.3"/></TextBlock.RenderTransform></TextBlock>
+                <TextBlock x:Name="O4" Text="--%" FontSize="20" FontWeight="Bold" Foreground="#E6000000"><TextBlock.RenderTransform><TranslateTransform X="0" Y="1.3"/></TextBlock.RenderTransform></TextBlock>
+                <TextBlock x:Name="Texto" Text="--%" FontSize="20" FontWeight="Bold" Foreground="White"/>
+            </Grid>
+
+            <!-- Rayo cuando carga -->
+            <Path x:Name="Rayo" Visibility="Collapsed" Margin="4,0,0,0" VerticalAlignment="Center"
+                  Data="M 7,0 L 0,11 L 5,11 L 3,19 L 11,7 L 6,7 Z"
+                  Fill="#FFD60A" Stroke="#E6000000" StrokeThickness="1.2"/>
+        </StackPanel>
+    </Viewbox>
 </Page>

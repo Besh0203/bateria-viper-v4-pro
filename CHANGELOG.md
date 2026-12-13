@@ -1,5 +1,10 @@
 # Historial de versiones
 
+## Widget de Game Bar 2.0
+- Mismo diseño que el número de juego: iconito de batería que se llena (verde, amarillo, rojo), porcentaje con contorno y rayo al cargar.
+- Sin fondo y pequeño (110 × 32); se escala al cambiar el tamaño del widget.
+- Probado en Valorant en pantalla completa.
+
 ## 1.6
 - Tamaño libre del panel: rueda del mouse o arrastrar la esquina (50 % a 300 %).
 - Barras deslizables en el menú para el fondo (opacidad) y el tamaño del panel.

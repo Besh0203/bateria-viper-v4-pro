@@ -46,11 +46,12 @@
                 <HomeMenuVisible>true</HomeMenuVisible>
                 <PinningSupported>true</PinningSupported>
                 <Window>
+                  <AllowForegroundTransparency>true</AllowForegroundTransparency>
                   <Size>
-                    <Height>40</Height>
-                    <Width>150</Width>
-                    <MinHeight>30</MinHeight>
-                    <MinWidth>100</MinWidth>
+                    <Height>32</Height>
+                    <Width>110</Width>
+                    <MinHeight>20</MinHeight>
+                    <MinWidth>60</MinWidth>
                     <MaxHeight>120</MaxHeight>
                     <MaxWidth>400</MaxWidth>
                   </Size>
