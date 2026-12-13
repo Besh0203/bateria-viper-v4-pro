@@ -79,6 +79,12 @@ Abre `src/BateriaViper/BateriaViper.csproj` en Visual Studio y compila en **Rele
 
 Brayan Esteban Solano Holguin ([@Besh0203](https://github.com/Besh0203)) — Ingeniería, Universidad Libre seccional Cali.
 
+## Aviso
+
+- Proyecto independiente y sin ánimo de lucro. **No está afiliado, asociado ni respaldado por Razer Inc.** "Razer", "Viper" y "Synapse" son marcas de sus respectivos dueños y se mencionan solo para indicar compatibilidad.
+- El protocolo de batería fue documentado por el proyecto [OpenRazer](https://github.com/openrazer/openrazer); el código de este repositorio es propio.
+- Se usa bajo tu propia responsabilidad. No hay confirmación oficial de Riot Games sobre el uso con Vanguard.
+
 ## Licencia
 
 MIT. Ver [LICENSE](LICENSE).
