@@ -16,7 +16,7 @@ namespace BateriaMouse
 
         private static readonly SolidColorBrush Blanco = new SolidColorBrush(Colors.White);
         private static readonly SolidColorBrush Gris = new SolidColorBrush(Color.FromArgb(255, 150, 150, 150));
-        private static readonly SolidColorBrush Verde = new SolidColorBrush(Color.FromArgb(230, 230, 230, 230));   // nivel bueno: blanco grisáceo, discreto
+        private static readonly SolidColorBrush Verde = new SolidColorBrush(Color.FromArgb(255, 76, 217, 100));
         private static readonly SolidColorBrush Amarillo = new SolidColorBrush(Color.FromArgb(255, 255, 204, 0));
         private static readonly SolidColorBrush Rojo = new SolidColorBrush(Color.FromArgb(255, 255, 69, 58));
 
