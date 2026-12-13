@@ -1,0 +1,72 @@
+BATERIAVIPER 1.6 - Indicador de batería del Razer Viper V4 Pro
+==========================================================
+
+QUÉ HACE
+- Muestra solo el porcentaje (ej. 87%) flotando encima de todo, sin fondo ni recuadro.
+- Lee la batería directo del receptor USB (no necesita Razer Synapse).
+- Lee cada 30 segundos y también apenas conectas o desconectas el receptor.
+- Muestra "--%" si no encuentra el receptor o si el mouse lleva más de 10 min sin responder.
+- Muestra un rayo amarillo al lado del número cuando está cargando (se puede quitar).
+- El ícono junto al reloj muestra el número de batería (con una barra amarilla si carga).
+- Si está instalado el widget de Xbox Game Bar (BateriaMouse), también lo alimenta.
+
+INSTALACIÓN (1 minuto)
+1. Copia BateriaViper.exe a una carpeta fija, por ejemplo:
+   C:\Users\limon\Documents\univercidad\uso de claude y proyectos besh\overlay bateria\BateriaViper\
+   (si lo mueves después, ábrelo una vez desde la nueva ubicación y se actualiza solo).
+2. Doble clic en BateriaViper.exe.
+   Si Windows muestra "Windows protegió su PC": "Más información" -> "Ejecutar de todas formas".
+   (Sale porque el .exe no está firmado, no porque tenga algo malo.)
+3. Listo. La primera vez queda configurado para iniciar con Windows.
+
+LOS DOS A LA VEZ
+- Panel de escritorio: anillo de batería, se queda en el escritorio (no tapa ventanas) y se arrastra.
+  Clic derecho sobre él abre el menú.
+- Número de juego: iconito de batería + porcentaje, siempre encima, los clics lo atraviesan.
+  Se muestra / oculta con  Ctrl + Alt + B  (funciona aunque estés dentro del juego).
+  La tecla se cambia en config.ini (tecla_atajo).
+- Cada uno se activa o desactiva desde el menú y recuerda su posición.
+- Tamaño del panel: gira la RUEDA DEL MOUSE encima del panel, o arrastra su esquina inferior derecha.
+- Menú -> Opciones del panel: barra de FONDO (0 % = sin fondo, 100 % = negro sólido) y barra de TAMAÑO.
+
+USO
+- En estilo juego el número aparece arriba a la derecha.
+- El ícono de batería junto al reloj (puede estar en la flechita ^) es el control:
+    Clic izquierdo  -> leer ahora
+    Clic derecho    -> menú:
+       Leer ahora / Prueba de lectura (detalle)
+       Mover indicador -> arrástralo con el mouse, y vuelve a darle a "Mover" para fijarlo
+       Tamaño: pequeño / mediano / grande
+       Color según nivel (verde, amarillo, rojo)
+       Mostrar rayo cuando está cargando
+       Ocultar indicador
+       Iniciar con Windows (activar / desactivar)
+       Salir
+- Cuando está fijo, los clics lo atraviesan: no estorba en el juego.
+
+VALORANT
+- Ponlo en Configuración -> Video -> Modo de pantalla: "Ventana completa" (sin bordes).
+  En "Pantalla completa" exclusiva NINGUNA ventana flotante se ve; para eso es el widget de Game Bar.
+- No inyecta nada en el juego, no lee su memoria ni instala drivers: es una ventana normal de Windows.
+  No hay confirmación oficial de Riot sobre esta app en particular; pruébalo primero en el Campo de tiro.
+
+PRUEBA DE QUE EL NÚMERO ES REAL
+1. Clic derecho en el ícono -> "Prueba de lectura (detalle)". Muestra el valor crudo que manda
+   el mouse (0 a 255) y la cuenta: crudo / 255 x 100 = porcentaje.
+2. Anota el número, cierra BateriaViper (Salir), abre synapse.razer.com en Chrome y compara.
+   Pueden diferir en 1 % por redondeo. No tengas los dos abiertos a la vez: se pelean el mouse.
+(También puedes ejecutar:  BateriaViper.exe --prueba)
+
+ARCHIVOS
+- Configuración y registro: %APPDATA%\BateriaViper\  (config.ini y registro.txt)
+- Para desinstalar: menú -> desactivar "Iniciar con Windows" -> Salir -> borra el .exe y esa carpeta.
+
+CÓDIGO FUENTE (carpeta "codigo")
+- C# para .NET Framework 4.8 (ya viene en Windows 11). Sin librerías externas.
+- Hid.cs        acceso a USB HID con las funciones de Windows (hid.dll / setupapi.dll)
+- Lector.cs     protocolo Razer: reporte de 90 bytes, clase 0x07, comando 0x80 (batería) y 0x84 (cargando)
+- Panel.cs      dibujo del panel del estilo escritorio
+- Overlay.cs    ventana transparente por píxel, siempre encima, atravesable por clics
+- Config.cs     config.ini, inicio con Windows (registro del usuario, sin admin) y registro.txt
+- Program.cs    lógica: lecturas, filtro de valores falsos, menú, widget
+- Compilar en Windows: abrir BateriaViper.csproj en Visual Studio y compilar en Release.
