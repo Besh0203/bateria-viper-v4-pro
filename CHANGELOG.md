@@ -1,5 +1,9 @@
 # Historial de versiones
 
+## 1.7 (+ widget 2.2)
+- Nueva opción en el menú: "Batería a color" (verde/amarillo/rojo según nivel) o siempre blanca. Aplica al número de juego, al panel y al widget de Game Bar.
+- El número siempre en blanco; el color va solo en la batería.
+
 ## Widget de Game Bar 2.1
 - Estilo discreto parecido al overlay de NVIDIA: letra delgada y sombra suave. La batería sigue en verde, amarillo bajo 50 % y rojo bajo 20 %.
 

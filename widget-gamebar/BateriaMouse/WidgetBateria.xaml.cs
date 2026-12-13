@@ -18,6 +18,7 @@ namespace BateriaMouse
         private static readonly SolidColorBrush Gris = new SolidColorBrush(Color.FromArgb(255, 150, 150, 150));
         private static readonly SolidColorBrush Verde = new SolidColorBrush(Color.FromArgb(255, 76, 217, 100));
         private static readonly SolidColorBrush Amarillo = new SolidColorBrush(Color.FromArgb(255, 255, 204, 0));
+        private static readonly SolidColorBrush BlancoRelleno = new SolidColorBrush(Color.FromArgb(235, 235, 235, 235));
         private static readonly SolidColorBrush Rojo = new SolidColorBrush(Color.FromArgb(255, 255, 69, 58));
 
         public WidgetBateria()
@@ -46,12 +47,13 @@ namespace BateriaMouse
                 bool cargando = p[1] == "1";
                 long hora = long.Parse(p[2]);
                 bool viejo = DateTimeOffset.UtcNow.ToUnixTimeSeconds() - hora > SEGUNDOS_VIEJO;
+                bool aColor = p.Length < 4 || p[3] == "1";   // opción "Batería a color" del menú de BateriaViper
 
                 if (pct < 0) { SinDato(); return; }
                 PonerTexto(pct + "%");
                 Texto.Foreground = viejo ? Gris : Blanco;
                 Relleno.Width = ANCHO_RELLENO * Math.Min(100, Math.Max(0, pct)) / 100.0;
-                Relleno.Fill = viejo ? Gris : pct > 50 ? Verde : pct > 20 ? Amarillo : Rojo;
+                Relleno.Fill = viejo ? Gris : !aColor ? BlancoRelleno : pct > 50 ? Verde : pct > 20 ? Amarillo : Rojo;
                 Rayo.Visibility = cargando && !viejo ? Visibility.Visible : Visibility.Collapsed;
             }
             catch

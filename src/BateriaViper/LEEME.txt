@@ -1,4 +1,4 @@
-BATERIAVIPER 1.6 - Indicador de batería del Razer Viper V4 Pro
+BATERIAVIPER 1.7 - Indicador de batería del Razer Viper V4 Pro
 ==========================================================
 
 QUÉ HACE
@@ -37,7 +37,7 @@ USO
        Leer ahora / Prueba de lectura (detalle)
        Mover indicador -> arrástralo con el mouse, y vuelve a darle a "Mover" para fijarlo
        Tamaño: pequeño / mediano / grande
-       Color según nivel (verde, amarillo, rojo)
+       Batería a color (verde, amarillo, rojo) o siempre blanca; también cambia el widget de Game Bar
        Mostrar rayo cuando está cargando
        Ocultar indicador
        Iniciar con Windows (activar / desactivar)

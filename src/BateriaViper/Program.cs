@@ -77,6 +77,7 @@ namespace BateriaViper
                 try { Config.AutoInicio = true; } catch { }   // actualiza la ruta si moviste el .exe
             }
 
+            Overlay.BateriaAColor = cfg.ColorPorNivel;
             ArmarMenu();
             juego.MenuContextual = panel.MenuContextual = tray.ContextMenuStrip;
             juego.Movida += () => { GuardarPosicion(); cfg.Guardar(); };
@@ -194,8 +195,6 @@ namespace BateriaViper
             else
             {
                 t = ultimoPct + "%";
-                if (cfg.ColorPorNivel)
-                    c = ultimoPct > 50 ? Color.FromArgb(76, 217, 100) : ultimoPct > 20 ? Color.FromArgb(255, 204, 0) : Color.FromArgb(255, 69, 58);
             }
             juego.Mostrar(t, c, cfg.Tamano, Rayo(), ultimoPct);
             panel.DatosPanel(ultimoPct, ultimoPct >= 0 && ultimoCargando, ColorAnillo());
@@ -217,7 +216,7 @@ namespace BateriaViper
                 if (!Directory.Exists(dir)) return;
                 string fin = Path.Combine(dir, "bateria.txt"), tmp = fin + ".tmp";
                 long ahora = (long)(DateTime.UtcNow - new DateTime(1970, 1, 1)).TotalSeconds;
-                File.WriteAllText(tmp, $"{ultimoPct};{(ultimoCargando ? 1 : 0)};{ahora}");
+                File.WriteAllText(tmp, $"{ultimoPct};{(ultimoCargando ? 1 : 0)};{ahora};{(cfg.ColorPorNivel ? 1 : 0)}");
                 if (File.Exists(fin)) File.Replace(tmp, fin, null); else File.Move(tmp, fin);
             }
             catch { }
@@ -268,8 +267,9 @@ namespace BateriaViper
         }
 
         Color ColorAnillo() => ultimoPct < 0 ? Color.Gray
-            : (cfg.ColorPorNivel || ultimoCargando) ? (ultimoCargando ? Color.FromArgb(255, 204, 0) : ColorActual())
-            : Panel.VerdeRazer;
+            : !cfg.ColorPorNivel ? Color.FromArgb(235, 235, 235)
+            : ultimoCargando ? Color.FromArgb(255, 204, 0)
+            : ultimoPct > 50 ? Panel.VerdeRazer : ultimoPct > 20 ? Color.FromArgb(255, 204, 0) : Color.FromArgb(255, 69, 58);
 
         // ------------------------------------------------------------------ menú
         void ArmarMenu()
@@ -335,8 +335,14 @@ namespace BateriaViper
             }
             m.Items.Add(tam);
 
-            miColor = new ToolStripMenuItem("Color según nivel (verde / amarillo / rojo)", null, (s, e) =>
-            { cfg.ColorPorNivel = !cfg.ColorPorNivel; miColor.Checked = cfg.ColorPorNivel; cfg.Guardar(); Repintar(); }) { Checked = cfg.ColorPorNivel };
+            miColor = new ToolStripMenuItem("Batería a color (verde / amarillo / rojo)", null, (s, e) =>
+            {
+                cfg.ColorPorNivel = !cfg.ColorPorNivel; miColor.Checked = cfg.ColorPorNivel; cfg.Guardar();
+                Overlay.BateriaAColor = cfg.ColorPorNivel;
+                Repintar();
+                juego.Dibujar();
+                if (ultimoPct >= 0) EscribirParaWidget();   // el widget de Game Bar también cambia
+            }) { Checked = cfg.ColorPorNivel };
             m.Items.Add(miColor);
 
             miMas = new ToolStripMenuItem("Mostrar rayo cuando está cargando", null, (s, e) =>
@@ -362,8 +368,7 @@ namespace BateriaViper
 
         string TextoActual() => ultimoPct < 0 ? "--%" : ultimoPct + "%";
         bool Rayo() => ultimoPct >= 0 && ultimoCargando && cfg.MasAlCargar;
-        Color ColorActual() => !cfg.ColorPorNivel || ultimoPct < 0 ? Color.White
-            : ultimoPct > 50 ? Color.FromArgb(76, 217, 100) : ultimoPct > 20 ? Color.FromArgb(255, 204, 0) : Color.FromArgb(255, 69, 58);
+        Color ColorActual() => Color.White;   // el número siempre blanco; el color va en la batería
         void Repintar() { juego.Mostrar(TextoActual(), ColorActual(), cfg.Tamano, Rayo(), ultimoPct); panel.DatosPanel(ultimoPct, ultimoPct >= 0 && ultimoCargando, ColorAnillo()); IconoBandeja(); }
 
         // ------------------------------------------------------------------ ícono con el número

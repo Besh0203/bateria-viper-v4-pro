@@ -164,6 +164,8 @@ namespace BateriaViper
             }
         }
 
+        public static bool BateriaAColor = true;   // false = relleno blanco sin importar el nivel
+
         static void DibujarBateria(Graphics g, RectangleF r, float nub, float borde, int pct)
         {
             float linea = Math.Max(1.5f, borde * 0.55f);
@@ -186,7 +188,8 @@ namespace BateriaViper
             {
                 float m = linea * 1.6f;
                 var dentro = new RectangleF(r.X + m, r.Y + m, (r.Width - 2 * m) * Math.Min(100, pct) / 100f, r.Height - 2 * m);
-                Color c = pct > 50 ? Color.FromArgb(76, 217, 100) : pct > 20 ? Color.FromArgb(255, 204, 0) : Color.FromArgb(255, 69, 58);
+                Color c = !BateriaAColor ? Color.FromArgb(235, 235, 235)
+                    : pct > 50 ? Color.FromArgb(76, 217, 100) : pct > 20 ? Color.FromArgb(255, 204, 0) : Color.FromArgb(255, 69, 58);
                 using (var b = new SolidBrush(c)) g.FillRectangle(b, dentro);
             }
         }

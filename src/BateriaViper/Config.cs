@@ -19,7 +19,7 @@ namespace BateriaViper
         public int Tamano = 1;
         public int EscalaPanelPct = 100;                  // tamaño del panel en % (50-300)
         public int FondoPanelPct = 93;                    // opacidad del fondo del panel en % (0 = sin fondo)
-        public bool ColorPorNivel = false;
+        public bool ColorPorNivel = true;                  // batería a color (verde/amarillo/rojo); false = siempre blanca
         public bool MasAlCargar = true;
         public bool Oculto = true;                         // número de juego oculto (se muestra con el atajo)
         public int IntervaloSeg = 30;
@@ -47,7 +47,7 @@ namespace BateriaViper
                 c.Tamano = Math.Max(0, Math.Min(2, I("tamano", c.Tamano)));
                 c.EscalaPanelPct = Math.Max(50, Math.Min(300, I("tamano_panel_pct", c.EscalaPanelPct)));
                 c.FondoPanelPct = Math.Max(0, Math.Min(100, I("fondo_panel_pct", c.FondoPanelPct)));
-                c.ColorPorNivel = B("color_por_nivel", c.ColorPorNivel);
+                c.ColorPorNivel = B("bateria_a_color", c.ColorPorNivel);
                 c.MasAlCargar = B("mas_al_cargar", c.MasAlCargar);
                 c.Oculto = B("numero_juego_oculto", c.Oculto);
                 c.IntervaloSeg = Math.Max(10, Math.Min(600, I("intervalo_seg", c.IntervaloSeg)));
@@ -71,7 +71,7 @@ namespace BateriaViper
                     "tamano=" + Tamano + "        ; número de juego: 0 pequeño, 1 mediano, 2 grande",
                     "tamano_panel_pct=" + EscalaPanelPct + "  ; tamaño del panel en % (50-300)",
                     "fondo_panel_pct=" + FondoPanelPct + "   ; opacidad del fondo del panel en % (0 = sin fondo)",
-                    "color_por_nivel=" + (ColorPorNivel ? 1 : 0),
+                    "bateria_a_color=" + (ColorPorNivel ? 1 : 0) + "   ; 1 verde/amarillo/rojo según nivel, 0 siempre blanca",
                     "mas_al_cargar=" + (MasAlCargar ? 1 : 0),
                     "numero_juego_oculto=" + (Oculto ? 1 : 0),
                     "intervalo_seg=" + IntervaloSeg + "   ; cada cuánto se lee la batería (10-600)",
