@@ -1,5 +1,10 @@
 # Historial de versiones
 
+## 1.8
+- "Batería a color" ahora es un submenú: se elige por separado para el número de juego (overlay), el panel de escritorio y el widget de Game Bar. También hay "Todas a color" y "Todas blancas".
+- Si venías de la 1.7, las tres opciones arrancan con lo que tenías elegido.
+- Corregido: los comentarios del config.ini ("; ...") hacían que algunas opciones (batería a color, intervalo) no se leyeran bien al reiniciar.
+
 ## 1.7 (+ widget 2.2)
 - Nueva opción en el menú: "Batería a color" (verde/amarillo/rojo según nivel) o siempre blanca. Aplica al número de juego, al panel y al widget de Game Bar.
 - El número siempre en blanco; el color va solo en la batería.

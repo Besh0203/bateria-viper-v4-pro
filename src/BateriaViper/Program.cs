@@ -51,7 +51,7 @@ namespace BateriaViper
         readonly System.Windows.Forms.Timer timerEncima = new System.Windows.Forms.Timer();
         readonly System.Windows.Forms.Timer timerRebote = new System.Windows.Forms.Timer();
         readonly System.Windows.Forms.Timer timerGuardar = new System.Windows.Forms.Timer { Interval = 1500 };
-        ToolStripMenuItem miEstado, miMover, miColor, miMas, miAuto, miJuego, miEscritorio;
+        ToolStripMenuItem miEstado, miMover, miMas, miAuto, miJuego, miEscritorio;
         ToolStripMenuItem[] miTam;
 
         int leyendo;              // 1 mientras hay una lectura en curso
@@ -77,7 +77,7 @@ namespace BateriaViper
                 try { Config.AutoInicio = true; } catch { }   // actualiza la ruta si moviste el .exe
             }
 
-            Overlay.BateriaAColor = cfg.ColorPorNivel;
+            Overlay.BateriaAColor = cfg.ColorJuego;
             ArmarMenu();
             juego.MenuContextual = panel.MenuContextual = tray.ContextMenuStrip;
             juego.Movida += () => { GuardarPosicion(); cfg.Guardar(); };
@@ -216,7 +216,7 @@ namespace BateriaViper
                 if (!Directory.Exists(dir)) return;
                 string fin = Path.Combine(dir, "bateria.txt"), tmp = fin + ".tmp";
                 long ahora = (long)(DateTime.UtcNow - new DateTime(1970, 1, 1)).TotalSeconds;
-                File.WriteAllText(tmp, $"{ultimoPct};{(ultimoCargando ? 1 : 0)};{ahora};{(cfg.ColorPorNivel ? 1 : 0)}");
+                File.WriteAllText(tmp, $"{ultimoPct};{(ultimoCargando ? 1 : 0)};{ahora};{(cfg.ColorWidget ? 1 : 0)}");
                 if (File.Exists(fin)) File.Replace(tmp, fin, null); else File.Move(tmp, fin);
             }
             catch { }
@@ -267,7 +267,7 @@ namespace BateriaViper
         }
 
         Color ColorAnillo() => ultimoPct < 0 ? Color.Gray
-            : !cfg.ColorPorNivel ? Color.FromArgb(235, 235, 235)
+            : !cfg.ColorPanel ? Color.FromArgb(235, 235, 235)
             : ultimoCargando ? Color.FromArgb(255, 204, 0)
             : ultimoPct > 50 ? Panel.VerdeRazer : ultimoPct > 20 ? Color.FromArgb(255, 204, 0) : Color.FromArgb(255, 69, 58);
 
@@ -335,15 +335,31 @@ namespace BateriaViper
             }
             m.Items.Add(tam);
 
-            miColor = new ToolStripMenuItem("Batería a color (verde / amarillo / rojo)", null, (s, e) =>
+            // Batería a color: cada vista se elige por separado
+            var color = new ToolStripMenuItem("Batería a color (verde / amarillo / rojo)");
+            ToolStripMenuItem miCJuego = null, miCPanel = null, miCWidget = null;
+            miCJuego = new ToolStripMenuItem("Número de juego (overlay)", null, (s, e) =>
             {
-                cfg.ColorPorNivel = !cfg.ColorPorNivel; miColor.Checked = cfg.ColorPorNivel; cfg.Guardar();
-                Overlay.BateriaAColor = cfg.ColorPorNivel;
-                Repintar();
+                cfg.ColorJuego = !cfg.ColorJuego; miCJuego.Checked = cfg.ColorJuego; cfg.Guardar();
+                Overlay.BateriaAColor = cfg.ColorJuego;
                 juego.Dibujar();
-                if (ultimoPct >= 0) EscribirParaWidget();   // el widget de Game Bar también cambia
-            }) { Checked = cfg.ColorPorNivel };
-            m.Items.Add(miColor);
+            }) { Checked = cfg.ColorJuego };
+            miCPanel = new ToolStripMenuItem("Panel de escritorio (Windows)", null, (s, e) =>
+            {
+                cfg.ColorPanel = !cfg.ColorPanel; miCPanel.Checked = cfg.ColorPanel; cfg.Guardar();
+                Repintar();
+            }) { Checked = cfg.ColorPanel };
+            miCWidget = new ToolStripMenuItem("Widget de Game Bar", null, (s, e) =>
+            {
+                cfg.ColorWidget = !cfg.ColorWidget; miCWidget.Checked = cfg.ColorWidget; cfg.Guardar();
+                if (ultimoPct >= 0) EscribirParaWidget();
+            }) { Checked = cfg.ColorWidget };
+            foreach (var it in new[] { miCJuego, miCPanel, miCWidget }) color.DropDownItems.Add(it);
+            color.DropDownItems.Add(new ToolStripSeparator());
+            color.DropDownItems.Add("Todas a color", null, (s, e) => PonerColor(true, miCJuego, miCPanel, miCWidget));
+            color.DropDownItems.Add("Todas blancas", null, (s, e) => PonerColor(false, miCJuego, miCPanel, miCWidget));
+            color.DropDown.Closing += (s, e) => { if (e.CloseReason == ToolStripDropDownCloseReason.ItemClicked) e.Cancel = true; };   // queda abierto para marcar varias
+            m.Items.Add(color);
 
             miMas = new ToolStripMenuItem("Mostrar rayo cuando está cargando", null, (s, e) =>
             { cfg.MasAlCargar = !cfg.MasAlCargar; miMas.Checked = cfg.MasAlCargar; cfg.Guardar(); Repintar(); }) { Checked = cfg.MasAlCargar };
@@ -364,6 +380,17 @@ namespace BateriaViper
             tray.ContextMenuStrip = m;
         }
 
+        void PonerColor(bool v, ToolStripMenuItem j, ToolStripMenuItem p, ToolStripMenuItem w)
+        {
+            cfg.ColorJuego = cfg.ColorPanel = cfg.ColorWidget = v;
+            j.Checked = p.Checked = w.Checked = v;
+            cfg.Guardar();
+            Overlay.BateriaAColor = v;
+            Repintar();
+            juego.Dibujar();
+            if (ultimoPct >= 0) EscribirParaWidget();
+        }
+
         static bool SafeAuto() { try { return Config.AutoInicio; } catch { return false; } }
 
         string TextoActual() => ultimoPct < 0 ? "--%" : ultimoPct + "%";
@@ -380,7 +407,7 @@ namespace BateriaViper
         {
             string txt = ultimoPct < 0 ? "--" : ultimoPct.ToString();
             bool r = Rayo();
-            string clave = txt + (r ? "c" : "") + (cfg.ColorPorNivel ? "k" : "");
+            string clave = txt + (r ? "c" : "");
             if (clave == iconoClave) return;      // solo se regenera si cambió
             iconoClave = clave;
             const int n = 32;

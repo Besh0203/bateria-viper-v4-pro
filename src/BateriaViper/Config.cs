@@ -19,7 +19,10 @@ namespace BateriaViper
         public int Tamano = 1;
         public int EscalaPanelPct = 100;                  // tamaño del panel en % (50-300)
         public int FondoPanelPct = 93;                    // opacidad del fondo del panel en % (0 = sin fondo)
-        public bool ColorPorNivel = true;                  // batería a color (verde/amarillo/rojo); false = siempre blanca
+        // batería a color (verde/amarillo/rojo) o siempre blanca, por separado para cada vista
+        public bool ColorJuego = true;                     // número de juego (overlay)
+        public bool ColorPanel = true;                     // panel de escritorio de Windows
+        public bool ColorWidget = true;                    // widget de Xbox Game Bar
         public bool MasAlCargar = true;
         public bool Oculto = true;                         // número de juego oculto (se muestra con el atajo)
         public int IntervaloSeg = 30;
@@ -35,8 +38,11 @@ namespace BateriaViper
                 var d = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
                 foreach (var linea in File.ReadAllLines(Archivo))
                 {
-                    int i = linea.IndexOf('=');
-                    if (i > 0) d[linea.Substring(0, i).Trim()] = linea.Substring(i + 1).Trim();
+                    string l = linea;
+                    int pc = l.IndexOf(';');
+                    if (pc >= 0) l = l.Substring(0, pc);   // quita los comentarios "; ..."
+                    int i = l.IndexOf('=');
+                    if (i > 0) d[l.Substring(0, i).Trim()] = l.Substring(i + 1).Trim();
                 }
                 int I(string k, int def) => d.TryGetValue(k, out var v) && int.TryParse(v, NumberStyles.Integer, CultureInfo.InvariantCulture, out var n) ? n : def;
                 bool B(string k, bool def) => d.TryGetValue(k, out var v) ? v == "1" || v.Equals("true", StringComparison.OrdinalIgnoreCase) : def;
@@ -47,7 +53,10 @@ namespace BateriaViper
                 c.Tamano = Math.Max(0, Math.Min(2, I("tamano", c.Tamano)));
                 c.EscalaPanelPct = Math.Max(50, Math.Min(300, I("tamano_panel_pct", c.EscalaPanelPct)));
                 c.FondoPanelPct = Math.Max(0, Math.Min(100, I("fondo_panel_pct", c.FondoPanelPct)));
-                c.ColorPorNivel = B("bateria_a_color", c.ColorPorNivel);
+                bool antes = B("bateria_a_color", true);   // opción única de la 1.7: sirve de valor inicial para las tres
+                c.ColorJuego = B("color_juego", antes);
+                c.ColorPanel = B("color_panel", antes);
+                c.ColorWidget = B("color_widget", antes);
                 c.MasAlCargar = B("mas_al_cargar", c.MasAlCargar);
                 c.Oculto = B("numero_juego_oculto", c.Oculto);
                 c.IntervaloSeg = Math.Max(10, Math.Min(600, I("intervalo_seg", c.IntervaloSeg)));
@@ -71,7 +80,10 @@ namespace BateriaViper
                     "tamano=" + Tamano + "        ; número de juego: 0 pequeño, 1 mediano, 2 grande",
                     "tamano_panel_pct=" + EscalaPanelPct + "  ; tamaño del panel en % (50-300)",
                     "fondo_panel_pct=" + FondoPanelPct + "   ; opacidad del fondo del panel en % (0 = sin fondo)",
-                    "bateria_a_color=" + (ColorPorNivel ? 1 : 0) + "   ; 1 verde/amarillo/rojo según nivel, 0 siempre blanca",
+                    "; batería a color: 1 verde/amarillo/rojo según nivel, 0 siempre blanca",
+                    "color_juego=" + (ColorJuego ? 1 : 0) + "    ; número de juego (overlay)",
+                    "color_panel=" + (ColorPanel ? 1 : 0) + "    ; panel de escritorio",
+                    "color_widget=" + (ColorWidget ? 1 : 0) + "   ; widget de Game Bar",
                     "mas_al_cargar=" + (MasAlCargar ? 1 : 0),
                     "numero_juego_oculto=" + (Oculto ? 1 : 0),
                     "intervalo_seg=" + IntervaloSeg + "   ; cada cuánto se lee la batería (10-600)",
