@@ -37,8 +37,9 @@ Probado en un segundo PC (ASUS ROG Strix G17, Windows 11) sin Visual Studio.
    - Si dice que falta un componente, instala antes los tres archivos de `Dependencies\x64`.
    - Alternativa: clic derecho en `Install.ps1` → **Ejecutar con PowerShell** (hace los pasos 2 y 3 solo).
 4. Abre **BateriaViper.exe** (es el que le pasa la batería al widget).
-5. **Win + G** → **menú de Widgets** → busca **Bateria Mouse** y márcalo con la **estrella ⭐** (favorito). Así aparece en la barra de la Game Bar.
-6. Ábrelo, acomódalo y ánclalo 📌.
+5. **Win + G** → **menú de Widgets** → busca **Bateria Mouse** y márcalo con la **estrella ⭐** (favorito).
+6. Aparece el **ícono de batería del mouse** en la barra de la Game Bar: dale clic para abrir el widget.
+7. Acomódalo donde quieras y ánclalo con el pin 📌.
 
 ### Problemas comunes
 | Problema | Solución |
