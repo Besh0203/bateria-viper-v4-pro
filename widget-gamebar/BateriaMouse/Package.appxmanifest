@@ -6,7 +6,7 @@
   xmlns:uap3="http://schemas.microsoft.com/appx/manifest/uap/windows10/3"
   IgnorableNamespaces="uap mp uap3">
 
-  <Identity Name="BateriaMouse" Publisher="CN=besh" Version="1.0.0.0" />
+  <Identity Name="BateriaMouse" Publisher="CN=besh" Version="1.8.0.0" />
   <mp:PhoneIdentity PhoneProductId="3c7e2a51-9d4b-4f6e-8a1c-5b2d7e9f0a13" PhonePublisherId="00000000-0000-0000-0000-000000000000"/>
 
   <Properties>

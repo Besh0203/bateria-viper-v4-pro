@@ -27,6 +27,14 @@ Aplicación ligera para Windows 11 que muestra el porcentaje de batería del **R
 
 Requisitos: Windows 10/11 con .NET Framework 4.8 (ya viene incluido en Windows 11).
 
+## Widget de Game Bar (pantalla completa) sin Visual Studio
+
+1. Descarga [`descargar/BateriaMouse_Widget_1.8_Instalador.zip`](descargar/BateriaMouse_Widget_1.8_Instalador.zip) y descomprímelo.
+2. Clic derecho en **`Install.ps1`** → **Ejecutar con PowerShell**. Acepta instalar el certificado (pide permiso de administrador una vez).
+3. Abre la Game Bar con **Win + G** → **Widgets** → **Bateria Mouse** → ancla 📌.
+
+BateriaViper tiene que estar abierto: es el que le pasa la batería al widget.
+
 ## Cómo funciona
 
 El receptor del Viper V4 Pro (VID `1532`, PID `00E6`; con cable `00E5`) acepta los reportes HID de 90 bytes del protocolo de Razer documentado por el proyecto OpenRazer:
