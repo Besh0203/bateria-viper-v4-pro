@@ -1,0 +1,23 @@
+BATERIA MOUSE - WIDGET DE XBOX GAME BAR (v1.8)
+==============================================
+Muestra la bateria del Razer Viper V4 Pro dentro de los juegos en pantalla completa.
+
+PASOS
+1. Instala el certificado (una sola vez):
+   doble clic en BateriaMouse_1.8.0.0_x64.cer -> Instalar certificado -> Equipo local
+   -> "Colocar todos los certificados en el siguiente almacen"
+   -> Entidades de certificacion raiz de confianza -> Finalizar -> Si.
+2. Doble clic en BateriaMouse_1.8.0.0_x64.msix -> Install.
+   (Si dice que falta un componente, instala primero lo de Dependencies\x64)
+3. Abre BateriaViper.exe (es el que le pasa la bateria al widget).
+4. Win + G -> menu de Widgets -> busca "Bateria Mouse" y marcalo con la ESTRELLA (favorito).
+5. Aparece el icono de bateria del mouse en la barra de la Game Bar: dale clic para abrir el widget.
+6. Acomodalo donde quieras y anclalo con el PIN.
+
+PROBLEMAS COMUNES
+- "publisher certificate could not be verified": repite el paso 1 eligiendo Equipo local y raiz de confianza.
+- No sale en el menu de Widgets: reinicia la Game Bar (Configuracion -> Aplicaciones -> Xbox Game Bar
+  -> Opciones avanzadas -> Finalizar) o reinicia el PC.
+- Muestra --%: BateriaViper no esta abierto o el receptor no esta conectado.
+
+Mas info: https://github.com/Besh0203/bateria-viper-v4-pro
