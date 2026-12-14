@@ -29,11 +29,23 @@ Requisitos: Windows 10/11 con .NET Framework 4.8 (ya viene incluido en Windows 1
 
 ## Widget de Game Bar (pantalla completa) sin Visual Studio
 
-1. Descarga [`descargar/BateriaMouse_Widget_1.8_Instalador.zip`](descargar/BateriaMouse_Widget_1.8_Instalador.zip) y descomprímelo.
-2. Clic derecho en **`Install.ps1`** → **Ejecutar con PowerShell**. Acepta instalar el certificado (pide permiso de administrador una vez).
-3. Abre la Game Bar con **Win + G** → **Widgets** → **Bateria Mouse** → ancla 📌.
+Probado en un segundo PC (ASUS ROG Strix G17, Windows 11) sin Visual Studio.
 
-BateriaViper tiene que estar abierto: es el que le pasa la batería al widget.
+1. Descarga [`descargar/BateriaMouse_Widget_1.8_Instalador.zip`](descargar/BateriaMouse_Widget_1.8_Instalador.zip) y descomprímelo.
+2. **Instala el certificado** (una sola vez): doble clic en `BateriaMouse_1.8.0.0_x64.cer` → **Instalar certificado** → **Equipo local** → "Colocar todos los certificados en el siguiente almacén" → **Entidades de certificación raíz de confianza** → Finalizar → **Sí** al aviso de seguridad.
+3. Doble clic en `BateriaMouse_1.8.0.0_x64.msix` → **Install**.
+   - Si dice que falta un componente, instala antes los tres archivos de `Dependencies\x64`.
+   - Alternativa: clic derecho en `Install.ps1` → **Ejecutar con PowerShell** (hace los pasos 2 y 3 solo).
+4. **Reinicia la Game Bar** para que detecte el widget: Configuración → Aplicaciones → Xbox Game Bar → Opciones avanzadas → **Finalizar** (o reinicia el PC).
+5. Abre **BateriaViper.exe** (es el que le pasa la batería al widget) → **Win + G** → **Widgets** → **Bateria Mouse** → ancla 📌.
+
+### Problemas comunes
+| Problema | Solución |
+|---|---|
+| "The app package's publisher certificate could not be verified" | Falta el paso 2, o el certificado se instaló en "Usuario actual". Repítelo eligiendo **Equipo local** y **raíz de confianza**. |
+| El widget no aparece en la lista de Widgets | Paso 4: reinicia la Game Bar o el PC. |
+| El widget muestra `--%` | BateriaViper no está abierto o el receptor no está conectado a ese PC. |
+| La barra del pin queda fuera de la pantalla | La dibuja la Game Bar siempre encima del widget: ánclalo un poco más abajo del borde y luego súbelo. |
 
 ## Cómo funciona
 
