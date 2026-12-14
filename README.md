@@ -36,14 +36,15 @@ Probado en un segundo PC (ASUS ROG Strix G17, Windows 11) sin Visual Studio.
 3. Doble clic en `BateriaMouse_1.8.0.0_x64.msix` → **Install**.
    - Si dice que falta un componente, instala antes los tres archivos de `Dependencies\x64`.
    - Alternativa: clic derecho en `Install.ps1` → **Ejecutar con PowerShell** (hace los pasos 2 y 3 solo).
-4. **Reinicia la Game Bar** para que detecte el widget: Configuración → Aplicaciones → Xbox Game Bar → Opciones avanzadas → **Finalizar** (o reinicia el PC).
-5. Abre **BateriaViper.exe** (es el que le pasa la batería al widget) → **Win + G** → **Widgets** → **Bateria Mouse** → ancla 📌.
+4. Abre **BateriaViper.exe** (es el que le pasa la batería al widget).
+5. **Win + G** → **menú de Widgets** → busca **Bateria Mouse** y márcalo con la **estrella ⭐** (favorito). Así aparece en la barra de la Game Bar.
+6. Ábrelo, acomódalo y ánclalo 📌.
 
 ### Problemas comunes
 | Problema | Solución |
 |---|---|
 | "The app package's publisher certificate could not be verified" | Falta el paso 2, o el certificado se instaló en "Usuario actual". Repítelo eligiendo **Equipo local** y **raíz de confianza**. |
-| El widget no aparece en la lista de Widgets | Paso 4: reinicia la Game Bar o el PC. |
+| El widget no aparece en la barra de la Game Bar | En el **menú de Widgets** márcalo con la **estrella ⭐**. Si ni siquiera sale en el menú, reinicia la Game Bar (Configuración → Aplicaciones → Xbox Game Bar → Opciones avanzadas → Finalizar) o el PC. |
 | El widget muestra `--%` | BateriaViper no está abierto o el receptor no está conectado a ese PC. |
 | La barra del pin queda fuera de la pantalla | La dibuja la Game Bar siempre encima del widget: ánclalo un poco más abajo del borde y luego súbelo. |
 
